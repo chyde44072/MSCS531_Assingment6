@@ -1,0 +1,33 @@
+Suggested edits to MinorDefaultFUPool (pseudo-diff)
+
+Open `src/cpu/minor/MinorDefaultFUPool.py` and locate the FloatSimdFU definition. For each configuration below, set opLat and issueLat accordingly and run a simulation.
+
+Example snippet (Python-like pseudo-edit):
+
+# Original (example)
+# FloatSimdFU(opLat=3, issueLat=4)
+
+# Replace with desired combos; opLat + issueLat = 7
+# Example 1
+FloatSimdFU(opLat=1, issueLat=6)
+# Example 2
+FloatSimdFU(opLat=2, issueLat=5)
+# Example 3
+FloatSimdFU(opLat=3, issueLat=4)
+# Example 4
+FloatSimdFU(opLat=4, issueLat=3)
+# Example 5
+FloatSimdFU(opLat=5, issueLat=2)
+# Example 6
+FloatSimdFU(opLat=6, issueLat=1)
+
+Notes:
+- MinorCPU functional units are often defined in a list; ensure you replace/append as needed.
+- Rebuild gem5 after changes.
+- Collect relevant statistics; for FloatSimdFU utilization you may need to enable specific stat collection or add counters in the FU implementation.
+
+Patch workflow (high-level):
+1. Edit file as above.
+2. `scons build/X86/gem5.opt -jN` (replace X86 and N as needed).
+3. Run gem5 with your workload and capture `stats.txt`.
+
